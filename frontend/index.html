@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventPulse — Event Management Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Landing / Welcome Page (Shown before Login) -->
+  <div id="landingPage" class="landing-page">
+    <header class="landing-nav">
+      <div class="landing-brand">
+        <div class="brand-icon landing-icon">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <span class="landing-brand-name">EventPulse</span>
+      </div>
+      <div class="landing-nav-links">
+        <a href="#highlights">Why EventPulse</a>
+        <a href="#roles">For Teams</a>
+        <button class="btn btn-landing-outline" id="openLoginBtn">
+          <i data-lucide="log-in"></i> Login
+        </button>
+        <button class="btn btn-landing-cta" id="heroGetStartedBtn">
+          Explore Events <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-section">
+      <div class="hero-content">
+        <span class="hero-pill">
+          <i data-lucide="flame"></i> #1 Campus &amp; Pro Event Platform
+        </span>
+        <h1 class="hero-title">
+          Turn Every Idea Into an
+          <span class="gradient-text">Unforgettable</span>
+          Live Experience.
+        </h1>
+        <p class="hero-subtitle">
+          Discover electrifying tech summits, designathons, and founder meetups — or launch your own sold-out event with instant QR tickets, live schedules, and real-time analytics.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-landing-cta btn-lg" id="heroLoginCta">
+            <i data-lucide="log-in"></i> Login to Your Account
+          </button>
+          <button class="btn btn-landing-glass btn-lg" id="heroGuestBtn">
+            <i data-lucide="compass"></i> Browse Upcoming Events
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>250+</strong><span>Live Events</span></div>
+          <div><strong>18K+</strong><span>Happy Attendees</span></div>
+          <div><strong>99.8%</strong><span>Fast QR Check-in</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-img-card main-img">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80" alt="Live Event Crowd" />
+          <div class="img-overlay-badge">
+            <span class="live-dot"></span> Live Summit • 200+ Joined
+          </div>
+        </div>
+        <div class="hero-floating-card card-top">
+          <i data-lucide="qr-code"></i>
+          <div>
+            <strong>Instant QR Pass</strong>
+            <span>1-sec Gate Check-in</span>
+          </div>
+        </div>
+        <div class="hero-floating-card card-bottom">
+          <i data-lucide="trending-up"></i>
+          <div>
+            <strong>Real-Time Revenue</strong>
+            <span>Live Ticket Analytics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights-section" id="highlights">
+      <h2 class="section-heading">Built to <span class="gradient-text">Inspire</span> Every Crowd</h2>
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Conference Stage" />
+          <div class="highlight-body">
+            <span class="highlight-tag tag-coral">Organizers</span>
+            <h3>Launch Events in Minutes</h3>
+            <p>Set ticket pricing, capacity limits, speaker schedules, and broadcast live updates effortlessly.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80" alt="Happy Attendees" />
+          <div class="highlight-body">
+            <span class="highlight-tag tag-violet">Attendees</span>
+            <h3>Book &amp; Carry Digital Passes</h3>
+            <p>Explore trending, free, and paid events. Pay securely online and download your unique QR ticket.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" alt="Event Check-in" />
+          <div class="highlight-body">
+            <span class="highlight-tag tag-emerald">Event Staff</span>
+            <h3>Zero-Queue QR Check-In</h3>
+            <p>Scan attendee QR codes in real time, mark Present/Absent status, and prevent duplicate entries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i data-lucide="calendar-sparkles"></i>
+        </div>
+        <div>
+          <span class="brand-name">EventPulse</span>
+          <span class="brand-tag">Management Suite</span>
+        </div>
+      </div>
+
+      <!-- Role Switcher -->
+      <div class="role-switcher-box">
+        <label class="role-label">Active Role View</label>
+        <div class="role-pills" id="roleSwitcher">
+          <button class="role-pill active" data-role="organizer">
+            <i data-lucide="shield-check"></i> Organizer
+          </button>
+          <button class="role-pill" data-role="attendee">
+            <i data-lucide="user"></i> Attendee
+          </button>
+          <button class="role-pill" data-role="staff">
+            <i data-lucide="scan-line"></i> Staff
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Navigation Menu -->
+      <nav class="nav-menu" id="navMenu"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="avatar" id="userAvatar">OR</div>
+          <div class="user-info" style="flex:1;">
+            <div class="user-name" id="userName">Arjun Kumar</div>
+            <div class="user-role" id="userRoleText">Event Organizer</div>
+          </div>
+          <button class="icon-btn" id="logoutBtn" title="Back to Home / Logout" style="width:32px; height:32px;">
+            <i data-lucide="log-out" style="width:15px; height:15px;"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Overview of events, registrations, and revenue</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn notif-btn" id="topNotifBtn" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="badge-dot" id="notifBadge">3</span>
+          </button>
+          <button class="btn btn-primary" id="topQuickActionBtn">
+            <i data-lucide="plus"></i> Create Event
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="content-area" id="contentArea"></main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button class="icon-btn" id="modalCloseBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
